@@ -1,8 +1,16 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "sections": {
     "main": {
       "type": "sc-product-alcove",
-      "settings": {},
       "blocks": {
         "main-1": {
           "type": "fact",
@@ -38,11 +46,16 @@
         "main-2",
         "main-3",
         "main-4"
-      ]
+      ],
+      "settings": {
+        "turntable": true,
+        "eyebrow": "Frankincense face oil",
+        "size": "1 oz",
+        "text": "<p>Deep hydration, made with intention. Certified organic castor and jojoba, steeped with raw frankincense resin and finished with frankincense essential oil. Non-comedogenic.</p>"
+      }
     },
     "ingredients": {
       "type": "sc-ingredients",
-      "settings": {},
       "blocks": {
         "ingredients-1": {
           "type": "ingredient",
@@ -79,11 +92,18 @@
         "ingredients-1",
         "ingredients-2",
         "ingredients-3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "What's inside",
+        "heading": "Three ingredients.",
+        "heading_accent": "Nothing else.",
+        "text": "Certified organic castor and jojoba, raw frankincense resin and its essential oil. Non-comedogenic and hand-crafted in small batches in New Mexico.",
+        "tags": "Non-comedogenic, Certified organic oils, Small batch NM",
+        "image_alt": "Close-up of the Liquid Gold label listing cold-pressed castor oil, cold-pressed jojoba oil, raw frankincense resin and frankincense essential oil"
+      }
     },
     "ritual": {
       "type": "sc-ritual",
-      "settings": {},
       "blocks": {
         "ritual-1": {
           "type": "step",
@@ -114,19 +134,37 @@
         "ritual-1",
         "ritual-2",
         "ritual-3"
-      ]
+      ],
+      "settings": {
+        "eyebrow": "The Sacred Creation Ritual",
+        "heading": "Made slowly,",
+        "heading_accent": "on purpose.",
+        "text": "Liquid Gold is not simply manufactured skincare. Every bottle is made by hand in New Mexico and taken through the same three steps before it reaches you.",
+        "affirmation": "I anoint this temple with ancient light. With every drop, I release the old and reveal my true radiance. I am grounded. I am pure. I am golden.",
+        "caption": "From the Liquid Gold label",
+        "only_on_page": ""
+      }
     },
     "drop": {
       "type": "sc-drop",
-      "settings": {}
+      "settings": {
+        "image_alt": "A glass dropper releasing a drop of Liquid Gold onto a cheek",
+        "line_1": "Five to seven drops.",
+        "line_2": "Pressed into damp skin."
+      }
     },
     "moment": {
       "type": "sc-moment",
-      "settings": {}
+      "settings": {
+        "image_alt": "Close-up of Liquid Gold on wood chips: frosted glass with golden oil, a bamboo dropper and the parchment label",
+        "eyebrow": "Your ritual",
+        "heading": "Give your skin a moment",
+        "heading_accent": "that's just for you.",
+        "text": "Apply 5–7 drops to clean, slightly damp skin, morning or night. A little goes a long way: one 1 oz bottle typically lasts 6–8 weeks of daily use."
+      }
     },
     "details": {
       "type": "sc-details",
-      "settings": {},
       "blocks": {
         "details-1": {
           "type": "tab",
@@ -166,14 +204,42 @@
         "details-2",
         "details-3",
         "details-4"
-      ]
-    },
-    "final": {
-      "type": "sc-final-cta",
-      "settings": {}
+      ],
+      "settings": {
+        "eyebrow": "Before you buy",
+        "heading": "The",
+        "heading_accent": "details."
+      }
     },
     "apps": {
       "type": "sc-apps",
+      "settings": {}
+    },
+    "final": {
+      "type": "sc-final-cta",
+      "settings": {
+        "heading": "Ready",
+        "heading_accent": "when you are.",
+        "text": "I am grounded. I am pure. I am golden.",
+        "note": "Secure checkout through Shopify"
+      }
+    },
+    "1797891238bb1b94ae": {
+      "type": "apps",
+      "blocks": {
+        "judge_me_reviews_review_widget_GRapfP": {
+          "type": "shopify://apps/judge-me-reviews/blocks/review_widget/61ccd3b1-a9f2-4160-9fe9-4fec8413e5d8",
+          "settings": {
+            "review_data": "sample_data",
+            "max_width": 1200,
+            "show_shop_reviews": false,
+            "empty_state": "empty_widget"
+          }
+        }
+      },
+      "block_order": [
+        "judge_me_reviews_review_widget_GRapfP"
+      ],
       "settings": {}
     }
   },
@@ -185,6 +251,7 @@
     "moment",
     "details",
     "apps",
-    "final"
+    "final",
+    "1797891238bb1b94ae"
   ]
 }
