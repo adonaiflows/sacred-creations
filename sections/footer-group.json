@@ -2,14 +2,37 @@
   "type": "footer",
   "name": "Footer group",
   "sections": {
+    "newsletter": {
+      "type": "sc-newsletter",
+      "settings": {
+        "eyebrow": "Stay close",
+        "heading": "Join the",
+        "heading_accent": "altar list.",
+        "text": "Ritual notes for your oil, and first word when a new small batch or a new creation is ready.",
+        "button": "Join",
+        "success": "Thank you. You're on the altar list.",
+        "fine_print": "Unsubscribe anytime."
+      }
+    },
     "footer": {
       "type": "footer",
       "blocks": {
-        "stockist-1": { "type": "stockist", "settings": { "name": "Daily Rituals / Stickks & Stones", "place": "Albuquerque, New Mexico" } }
+        "stockist-1": {
+          "type": "stockist",
+          "settings": {
+            "name": "Daily Rituals / Stickks & Stones",
+            "place": "Albuquerque, New Mexico"
+          }
+        }
       },
-      "block_order": ["stockist-1"],
+      "block_order": [
+        "stockist-1"
+      ],
       "settings": {}
     }
   },
-  "order": ["footer"]
+  "order": [
+    "newsletter",
+    "footer"
+  ]
 }

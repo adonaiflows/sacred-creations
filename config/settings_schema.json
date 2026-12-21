@@ -23,5 +23,24 @@
         "info": "A square image, at least 64 × 64 px."
       }
     ]
+  },
+  {
+    "name": "Search engines",
+    "settings": [
+      {
+        "type": "text",
+        "id": "seo_home_title",
+        "label": "Home page title",
+        "default": "Sacred Creations | Liquid Gold Frankincense Face Oil, Handmade in Albuquerque",
+        "info": "Used when Online Store > Preferences has no home page title."
+      },
+      {
+        "type": "textarea",
+        "id": "seo_home_description",
+        "label": "Home page description",
+        "default": "Liquid Gold is a hand-crafted frankincense face oil with certified organic castor and jojoba. Small-batch skincare from Albuquerque, New Mexico. 1 oz, $66.",
+        "info": "Used when Online Store > Preferences has no home page description. About 150 characters."
+      }
+    ]
   }
 ]
