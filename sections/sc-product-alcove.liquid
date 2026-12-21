@@ -32,6 +32,9 @@
         {{ v.price | money_without_trailing_zeros }}
         {%- if section.settings.size != blank %} <span class="text-base text-muted">· {{ section.settings.size }}</span>{% endif -%}
       </p>
+      {%- if section.settings.per_day != blank -%}
+        <p class="mt-1 text-sm text-muted">{{ section.settings.per_day }}</p>
+      {%- endif -%}
       <div class="rte mt-5 max-w-md text-muted md:text-lg">
         {%- if section.settings.text != blank -%}
           {{ section.settings.text }}
@@ -52,13 +55,25 @@
       {%- endif -%}
       <div id="hero-cta" class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
         {% render 'buy-button', product: product, location: 'product' %}
-        {%- if v.available -%}
-          {%- form 'product', product, class: 'inline' -%}
-            <input type="hidden" name="id" value="{{ v.id }}">
-            <button type="submit" class="min-h-12 text-sm tracking-[0.16em] text-ink uppercase underline decoration-copper/50 underline-offset-4 hover:text-copper-deep">Add to cart</button>
-          {%- endform -%}
-        {%- endif -%}
       </div>
+      {%- comment -%} Trust lines at the point of decision: shipping, returns, care. One line per item. {%- endcomment -%}
+      {%- assign trust_lines = section.settings.trust | newline_to_br | split: '<br />' -%}
+      {%- if section.settings.trust != blank -%}
+        <ul class="mt-6 space-y-2 text-sm text-muted">
+          {%- for line in trust_lines -%}
+            {%- assign line = line | strip -%}
+            {%- if line != blank -%}
+              <li class="flex gap-2.5">
+                <svg aria-hidden="true" viewBox="0 0 20 20" class="mt-0.5 size-4 shrink-0 text-copper" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10.5 3.5 3.5 7.5-8"/></svg>
+                <span>{{ line }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.policy_link and shop.refund_policy -%}
+        <p class="mt-3 text-xs text-muted"><a class="underline decoration-copper/50 underline-offset-4 hover:text-ink" href="{{ shop.refund_policy.url }}">Read the full returns policy</a></p>
+      {%- endif -%}
       {%- for block in section.blocks -%}
         {%- if block.type == '@app' -%}
           <div class="mt-6">{% render block %}</div>
@@ -91,6 +106,25 @@
       "id": "size",
       "label": "Size",
       "default": "1 oz"
+    },
+    {
+      "type": "text",
+      "id": "per_day",
+      "label": "Value line under the price",
+      "default": "Under $1.60 a day: one bottle lasts 6–8 weeks."
+    },
+    {
+      "type": "textarea",
+      "id": "trust",
+      "label": "Trust lines under the buttons",
+      "info": "One per line. Keep them in step with your shipping and refund policies.",
+      "default": "Ships in 2–3 business days by USPS, with tracking\n30-day returns on unopened bottles\nArrives damaged? We replace it free\nHand-crafted in Albuquerque, rested 21 days on the altar"
+    },
+    {
+      "type": "checkbox",
+      "id": "policy_link",
+      "label": "Link the returns policy",
+      "default": true
     },
     {
       "type": "richtext",

@@ -1,0 +1,48 @@
+{%- comment -%}
+  Short questions buyers ask before a first order. Native <details>, so it works without JavaScript.
+  Keep answers in step with the shipping and refund policies.
+{%- endcomment -%}
+{%- if section.blocks.size > 0 -%}
+<section id="faq" class="wall border-b border-ink/10" aria-labelledby="faq-title-{{ section.id }}">
+  <div class="mx-auto max-w-3xl px-4 py-20 sm:px-6 md:py-28">
+    {% render 'eyebrow', text: section.settings.eyebrow %}
+    <h2 id="faq-title-{{ section.id }}" class="font-display text-4xl md:text-5xl">
+      {{ section.settings.heading }} <span class="accent text-copper">{{ section.settings.heading_accent }}</span>
+    </h2>
+    <div class="mt-10 divide-y divide-ink/15 border-y border-ink/15">
+      {%- for block in section.blocks -%}
+        <details class="group" {{ block.shopify_attributes }}>
+          <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 font-display text-xl leading-snug md:text-2xl [&::-webkit-details-marker]:hidden">
+            {{ block.settings.question }}
+            <span aria-hidden="true" class="flex size-8 shrink-0 items-center justify-center rounded-full border border-ink/20 text-copper transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <div class="rte max-w-2xl space-y-3 pb-6 leading-relaxed text-muted">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Questions",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above", "default": "Good to know" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your" },
+    { "type": "text", "id": "heading_accent", "label": "Heading, italic part", "default": "questions." }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Questions" }]
+}
+{% endschema %}
