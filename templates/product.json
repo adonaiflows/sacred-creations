@@ -217,8 +217,8 @@
     "apps": {
       "type": "sc-apps",
       "settings": {
-        "eyebrow": "From the people who use it",
-        "heading": "Kind",
+        "eyebrow": "Reviews",
+        "heading": "In your",
         "heading_accent": "words."
       },
       "blocks": {

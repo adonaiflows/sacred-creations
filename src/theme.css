@@ -276,3 +276,127 @@ html {
 .shopify-policy__body ul { list-style: disc; padding-left: 1.25rem; }
 .shopify-policy__body ol { list-style: decimal; padding-left: 1.25rem; }
 .shopify-policy__body a { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Judge.me reviews, on brand: copper stars and buttons, parchment form, Marcellus titles, Jost text.
+   Judge.me writes its own colors inline and in its stylesheet, so these use !important on purpose.
+   The colors chosen in the Judge.me admin are overridden here; change them in this block instead. */
+.jm-review-widget,
+.jdgm-widget .jm-review-widget {
+  --jm-review-widget-star-and-histogram-color: var(--color-copper) !important;
+  --jm-widget-primary-color: var(--color-copper) !important;
+  --jm-review-widget-button-color: var(--color-copper) !important;
+  --jm-review-widget-button-text-color: var(--color-parchment) !important;
+  --jm-review-widget-text-color: var(--color-ink) !important;
+  --jm-review-widget-lighter-text-color: var(--color-muted) !important;
+  --jm-review-widget-light-color: color-mix(in oklab, var(--color-ink) 12%, transparent) !important;
+  --jm-review-widget-form-button-color: var(--color-copper) !important;
+  --jm-review-widget-form-button-text-color: var(--color-parchment) !important;
+  --jm-review-widget-form-background-color: var(--color-parchment) !important;
+  --jm-review-widget-form-field-background-color: #fffaf0 !important;
+  --jm-review-widget-form-text-color: var(--color-ink) !important;
+  --jm-review-widget-form-modal-overlay-color: var(--color-ink) !important;
+  --jm-widget-border-radius: 18px !important;
+  --jm-tag-selected-color: var(--color-copper) !important;
+  --jm-tabs-active-border-color: var(--color-copper) !important;
+  font-family: var(--font-sans) !important;
+  color: var(--color-ink);
+}
+.jdgm-widget,
+.jdgm-widget :where(p, span, div, button, input, textarea, label),
+.jdgm-write-review-modal,
+.jdgm-write-review-modal :where(p, span, div, button, input, textarea, label) {
+  font-family: var(--font-sans) !important;
+}
+.jdgm-widget .jdgm-star,
+.jdgm-write-review-modal .jdgm-star,
+.jdgm-preview-badge .jdgm-star,
+.jm-star-rating {
+  color: var(--color-copper) !important;
+}
+/* Our section heading replaces Judge.me's "Customer Reviews" title. */
+.sc-apps__blocks--titled .jm-review-widget-minimal-header__title {
+  display: none !important;
+}
+.jdgm-widget .jm-no-reviews-state__text {
+  font-family: var(--font-display) !important;
+  font-size: 1.5rem !important;
+  color: var(--color-ink) !important;
+}
+.jdgm-widget .jm-button,
+.jdgm-write-review-modal .jdgm-write-review-modal__nav-btn,
+.jdgm-write-review-modal .jdgm-write-review-modal__btn {
+  min-height: 3rem !important;
+  border-radius: 999px !important;
+  padding: 0.75rem 1.75rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+}
+.jdgm-widget .jm-button--primary,
+.jdgm-write-review-modal .jdgm-write-review-modal__nav-btn,
+.jdgm-write-review-modal .jdgm-write-review-modal__btn--repeat-write-another {
+  background-color: var(--color-copper) !important;
+  border-color: var(--color-copper) !important;
+  color: var(--color-parchment) !important;
+}
+.jdgm-widget .jm-button--primary:hover,
+.jdgm-write-review-modal .jdgm-write-review-modal__nav-btn:hover {
+  background-color: var(--color-copper-deep) !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__btn--repeat-not-now {
+  border-color: var(--color-copper) !important;
+  color: var(--color-copper-deep) !important;
+  background: transparent !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__overlay {
+  background-color: var(--color-ink) !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__content {
+  background-color: var(--color-parchment) !important;
+  border-radius: 28px !important;
+  box-shadow: 0 30px 70px -30px rgba(46, 30, 20, 0.6) !important;
+}
+.jdgm-write-review-modal :is(.jdgm-write-review-modal__title, .jdgm-write-review-modal__product-title) {
+  font-family: var(--font-display) !important;
+  font-weight: 400 !important;
+  color: var(--color-ink) !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__title {
+  font-size: 1.9rem !important;
+}
+.jdgm-write-review-modal :is(.jdgm-write-review-modal__intro, .jdgm-write-review-modal__text, .jdgm-write-review-modal__field-label, .jdgm-write-review-modal__checkbox-text, .jdgm-write-review-modal__stars::before, .jdgm-write-review-modal__stars::after) {
+  color: var(--color-muted) !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__field-input {
+  border-radius: 14px !important;
+  background-color: #fffaf0 !important;
+  border-color: color-mix(in oklab, var(--color-ink) 18%, transparent) !important;
+  color: var(--color-ink) !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__field-input:focus {
+  border-color: var(--color-copper) !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__product-image {
+  border-radius: 18px !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__checkbox-input:checked + .jdgm-write-review-modal__checkbox-custom {
+  background-color: var(--color-copper) !important;
+  border-color: var(--color-copper) !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__field-group--media-upload {
+  border-radius: 18px !important;
+}
+.jdgm-write-review-modal :is(.jdgm-write-review-modal__chip-input:checked + .jdgm-write-review-modal__chip-label, .jdgm-write-review-modal__chip-label:hover) {
+  background-color: var(--color-copper) !important;
+}
+.jdgm-write-review-modal .jdgm-write-review-modal__nav-btn-back {
+  background: transparent !important;
+  border: 1px solid var(--color-copper) !important;
+  color: var(--color-copper-deep) !important;
+}
+@media (max-width: 640px) {
+  .jdgm-write-review-modal .jdgm-write-review-modal__content {
+    border-radius: 0 !important;
+  }
+}

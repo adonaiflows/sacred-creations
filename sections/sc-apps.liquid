@@ -1,10 +1,21 @@
-{%- comment -%} A place for app blocks, such as product reviews, added in the theme editor. {%- endcomment -%}
+{%- comment -%}
+  A place for app blocks, such as Judge.me product reviews, added in the theme editor.
+  The optional heading replaces the app's own title so the section matches the rest of the page.
+{%- endcomment -%}
 {%- if section.blocks.size > 0 -%}
-  <div class="paper border-y border-ink/10">
-    <div class="mx-auto max-w-4xl px-4 py-16 sm:px-6">
-      {%- for block in section.blocks -%}
-        {% render block %}
-      {%- endfor -%}
+  <div id="reviews" class="paper sc-apps border-y border-ink/10">
+    <div class="mx-auto max-w-5xl px-4 py-20 sm:px-6 md:py-28">
+      {%- if section.settings.heading != blank or section.settings.heading_accent != blank -%}
+        {% render 'eyebrow', text: section.settings.eyebrow %}
+        <h2 class="font-display text-4xl md:text-5xl">
+          {{ section.settings.heading }} <span class="accent text-copper">{{ section.settings.heading_accent }}</span>
+        </h2>
+      {%- endif -%}
+      <div class="sc-apps__blocks{% if section.settings.heading != blank or section.settings.heading_accent != blank %} sc-apps__blocks--titled mt-8{% endif %}">
+        {%- for block in section.blocks -%}
+          {% render block %}
+        {%- endfor -%}
+      </div>
     </div>
   </div>
 {%- endif -%}
@@ -13,6 +24,11 @@
 {
   "name": "Apps",
   "tag": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small line above" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "When set, the app's own title (for example \"Customer Reviews\") is hidden." },
+    { "type": "text", "id": "heading_accent", "label": "Heading, italic part" }
+  ],
   "blocks": [{ "type": "@app" }],
   "presets": [{ "name": "Apps" }]
 }
